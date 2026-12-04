@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Site</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <style>
+        /* hide default cursor*/
+        html, body, a, button {
+            cursor: none !important;
+        }
+        /* mouse container */
+        #spidey-cursor {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 32px;
+            height: 32px;
+            pointer-events: none;
+            z-index: 9999;
+            image-rendering: pixelated;
+        }
+        /* web splash on click */
+        .web-click {
+            position: fixed;
+            width: 24px;
+            height: 24px;
+            border: 2px dashed #ffffff;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            animation: webPop 0.35s ease-out forwards;
+        }
+
+        @keyframes webPop {
+            to {
+                transform: translate(-50%, -50%) scale(1.8);
+                opacity: 0;
+            }
+        }
+
+        body {
+            font-family: 'Press Start 2P', cursive;
+            line-height: 1.6;
+            color: #000;
+            background-color: #f0f0f0;
+            font-size: 10px;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        html {
+            height: 100%;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, #c41e3a 0%, #002147 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+            border-bottom: 4px solid #000;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.1s;
+            font-size: 0.6rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        nav a:hover {
+            filter: brightness(1.3);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        /* Hero Section */
+        .hero {
+            background-image: url('hero-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid #000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(196, 30, 58, 0.7) 0%, rgba(0, 33, 71, 0.7) 50%, rgba(0, 0, 0, 0.8) 100%);
+            background-image: 
+                linear-gradient(135deg, rgba(196, 30, 58, 0.7) 0%, rgba(0, 33, 71, 0.7) 50%, rgba(0, 0, 0, 0.8) 100%),
+                repeating-linear-gradient(
+                    0deg,
+                    rgba(0, 0, 0, 0.15) 0px,
+                    rgba(0, 0, 0, 0.15) 1px,
+                    transparent 1px,
+                    transparent 2px
+                );
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 4px 4px 0px rgba(0, 0, 0, 0.8);
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .hero .subtitle {
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            letter-spacing: 1px;
+        }
+
+        .release-date {
+            font-size: 0.7rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 215, 0, 0.9);
+            color: #000;
+            padding: 0.5rem 1rem;
+            display: inline-block;
+            border: 2px solid #000;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #FFD700;
+            color: #000;
+            padding: 12px 30px;
+            text-decoration: none;
+            border: 3px solid #000;
+            font-weight: bold;
+            transition: 0.1s;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-family: 'Press Start 2P', cursive;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+            text-transform: uppercase;
+            margin: 0 0.5rem;
+        }
+
+        .cta-button:hover {
+            background-color: #FFE000;
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        .cta-button:active {
+            transform: translate(0, 0);
+            box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.5);
+        }
+
+        a.cta-button {
+            text-decoration: none;
+            color: #000;
+        }
+
+        /* Plot Section */
+        .plot {
+            padding: 60px 20px;
+            background-color: white;
+            border-bottom: 4px solid #c41e3a;
+        }
+
+        .plot h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #c41e3a;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #c41e3a;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .plot p {
+            font-size: 0.65rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+            color: #333;
+        }
+
+        /* Cast Section */
+        .cast {
+            padding: 60px 20px;
+            background-color: #f0f0f0;
+            border-bottom: 4px solid #002147;
+        }
+
+        .cast h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #002147;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #002147;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .cast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cast-card {
+            text-align: center;
+            padding: 1.5rem;
+            background: white;
+            border: 3px solid #002147;
+            box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.3);
+            transition: 0.1s;
+        }
+
+        .cast-card:hover {
+            background: #fff;
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.3);
+        }
+
+        .actor-icon {
+            font-size: 3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .cast-card h3 {
+            color: #c41e3a;
+            margin-bottom: 0.3rem;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+        }
+
+        .cast-card .role {
+            color: #002147;
+            font-size: 0.6rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .cast-card p {
+            color: #333;
+            font-size: 0.55rem;
+        }
+
+        .cast-card a {
+            color: #c41e3a;
+            text-decoration: none;
+            font-size: 0.55rem;
+        }
+
+        .cast-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Villains Section */
+        .villains {
+            padding: 60px 20px;
+            background-color: white;
+            border-bottom: 4px solid #c41e3a;
+        }
+
+        .villains h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #c41e3a;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #c41e3a;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .villain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .villain-card {
+            background: #fff3cd;
+            border: 3px solid #c41e3a;
+            padding: 1.5rem;
+            box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.3);
+            transition: 0.1s;
+        }
+
+        .villain-card:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px rgba(0, 0, 0, 0.3);
+        }
+
+        .villain-card h3 {
+            color: #c41e3a;
+            margin-bottom: 1rem;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border-bottom: 2px solid #c41e3a;
+            padding-bottom: 0.5rem;
+        }
+
+        .villain-card p {
+            color: #333;
+            line-height: 1.7;
+            font-size: 0.6rem;
+        }
+
+        /* Links Section */
+        .links {
+            padding: 60px 20px;
+            background-color: #f0f0f0;
+            border-bottom: 4px solid #002147;
+        }
+
+        .links h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: #002147;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #002147;
+            padding-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .link-item {
+            background: white;
+            border: 3px solid #002147;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.2);
+            transition: 0.1s;
+        }
+
+        .link-item:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.2);
+        }
+
+        .link-item a {
+            color: #c41e3a;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.7rem;
+            display: block;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .link-item a:hover {
+            text-decoration: underline;
+            filter: brightness(1.2);
+        }
+
+        .link-item p {
+            color: #333;
+            font-size: 0.55rem;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, #c41e3a 0%, #002147 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 4px solid #000;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.6rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.7);
+        }
+
+        footer a {
+            color: #FFD700;
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            nav ul {
+                gap: 0.5rem;
+            }
+
+            .hero {
+                padding: 40px 20px;
+            }
+
+            nav a {
+                font-size: 0.5rem;
+            }
+
+            .cta-button {
+                display: block;
+                margin: 0.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">🕷️ BND</div>
+                <ul>
+                    <li><a href="#plot">PLOT</a></li>
+                    <li><a href="#cast">CAST</a></li>
+                    <li><a href="#villains">VILLAINS</a></li>
+                    <li><a href="#links">LINKS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    <!-- pixel spider man SVG-->
+     <svg id="spidey-cursor" viewBox="0 0 16 16" xmlns="http://w3.org">
+        <!--black outline for head and shoulders-->
+        <path fill="#111" d="M5 0h6v1H5zM3 1h10v1H3zM2 2h12v1H2zM1 3h14v1H1zM0 4h16v8H0zM1 12h14v1H1zM2 13h12v1H2zM3 14h10v1H3zM5 15h6v1H5z"/>
+        <!--red mask face-->
+        <path fill="#c41e3a" d="M5 1h6v1H5zM3 2h10v1H3zM2 3h12v1H2zM1 4h14v8H1zM2 12h12v1H2zM3 13h10v1H3zM5 14h6v1H5z"/>
+        <!--darker red shading-->
+        <path fill="#8b0000" d="M1 10h14v2H1zM2 12h12v1H2zM3 13h10v1H3zM5 14h6v1H5z"/>
+        <!--left eye frame black - LARGE-->
+        <path fill="#111" d="M2 4h5v5H2z"/>
+        <!--right eye frame black - LARGE-->
+        <path fill="#111" d="M9 4h5v5H9z"/>
+        <!--left eye white - LARGE (NO BLACK PUPIL)-->
+        <path fill="#fff" d="M3 5h3v3H3z"/>
+        <!--right eye white - LARGE (NO BLACK PUPIL)-->
+        <path fill="#fff" d="M10 5h3v3h-3z"/>
+        <!--white chest patch on suit bottom-->
+        <path fill="#fff" d="M6 12h4v2H6z"/>
+        <!--web pattern-->
+        <path fill="none" stroke="#111" stroke-width="0.5" d="M8 0v4M8 9v7M0 8h4M9 8h7M2 2l3 3M11 11l3 3M14 2l-3 3M5 11l-3 3"/>
+        <!--BLUE LEFT STRIPE on side of mask-->
+        <path fill="#002147" d="M1 4h1v8H1z"/>
+        <!--BLUE RIGHT STRIPE on side of mask-->
+        <path fill="#002147" d="M14 4h1v8h-1z"/>
+        <!--blue parts of suit shoulders-->
+        <path fill="#002147" d="M0 12h4v4H0zM12 12h4v4h-4z"/>
+         </svg>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>BRAND<br>NEW<br>DAY</h1>
+            <p class="subtitle">A Fresh Start for Peter Parker</p>
+            <div class="release-date">🎬 2026 🎬</div>
+            <br>
+            <a href="https://www.marvel.com/movies/spider-man-brand-new-day" class="cta-button">Official Site</a>
+            <a href="https://www.sonypictures.co.uk/movies/spider-man-brand-new-day" class="cta-button">Sony Pictures</a>
+        </div>
+    </section>
+
+    <!-- Plot Section -->
+    <section id="plot" class="plot">
+        <div class="container">
+            <h2>The Story</h2>
+            <p>
+            Four years after the world forgot Peter Parker, a lonely, full-time Spider-Man patrols the streets of 
+            New York in complete isolation. With everyone he loved moved on and no one remembering who he really is, 
+            Peter fights his battles alone. But his solitary mission becomes increasingly complicated when his own body 
+            begins to betray him—unstable spider mutations ravage his physiology as his powers evolve beyond his control.
+            </p>
+            <p>
+            When a mind-hopping telepath named Jean Grey emerges as a catastrophic threat to the city, Peter realizes 
+            he can't face this danger alone. He teams up with two unlikely allies: Frank Castle, the brutal anti-hero 
+            known as The Punisher, and Bruce Banner, the gamma-powered Hulk. Together, they must stop Jean's telepathic 
+            rampage while Peter desperately fights to stabilize the dangerous mutations consuming him from within.
+            </p>
+            <p>
+            As his body mutates and his powers spiral beyond his understanding, Peter must confront his greatest challenge yet—
+            not just stopping a mind-controlling telepath, but surviving the transformation happening to himself. Can Spider-Man 
+            save a city that doesn't know he exists? And can he survive becoming something more—or less—than human?
+            </p>
+        </div>
+    </section>
+
+    <!-- Cast Section -->
+    <section id="cast" class="cast">
+        <div class="container">
+            <h2>Cast</h2>
+            <div class="cast-grid">
+                <div class="cast-card">
+                    <div class="actor-icon">🕷️</div>
+                    <h3>Tom Holland</h3>
+                    <div class="role">Peter Parker / Spider-Man</div>
+                    <p><a href="https://www.imdb.com/name/nm4835441/" target="_blank">IMDb</a></p>
+                </div>
+                <div class="cast-card">
+                    <div class="actor-icon">👩</div>
+                    <h3>Zendaya</h3>
+                    <div class="role">MJ</div>
+                    <p><a href="https://www.imdb.com/name/nm5580540/" target="_blank">IMDb</a></p>
+                </div>
+                <div class="cast-card">
+                    <div class="actor-icon">📱</div>
+                    <h3>Jacob Batalon</h3>
+                    <div class="role">Ned Leeds</div>
+                    <p><a href="https://www.imdb.com/name/nm7675211/" target="_blank">IMDb</a></p>
+                </div>
+                <div class="cast-card">
+                    <div class="actor-icon">🧠</div>
+                    <h3>Sadie Sink</h3>
+                    <div class="role">Jean Grey (Telepathic Powers)</div>
+                    <p><a href="https://www.imdb.com/name/nm4760969/" target="_blank">IMDb</a></p>
+                </div>
+                <div class="cast-card">
+                    <div class="actor-icon">🔫</div>
+                    <h3>Jon Bernthal</h3>
+                    <div class="role">Frank Castle / The Punisher</div>
+                    <p><a href="https://www.imdb.com/name/nm0073612/" target="_blank">IMDb</a></p>
+                </div>
+                <div class="cast-card">
+                    <div class="actor-icon">🏢</div>
+                    <h3>Tramell Tillman</h3>
+                    <div class="role">Bill Metzger (DODC Director)</div>
+                    <p><a href="https://www.imdb.com/name/nm4815494/" target="_blank">IMDb</a></p>
+                </div>
+                <div class="cast-card">
+                    <div class="actor-icon">🌙</div>
+                    <h3>Michael Mando</h3>
+                    <div class="role">Supporting Role</div>
+                    <p><a href="https://www.imdb.com/name/nm0541528/" target="_blank">IMDb</a></p>
+                </div>
+                <div class="cast-card">
+                    <div class="actor-icon">🔴</div>
+                    <h3>Mark Ruffalo</h3>
+                    <div class="role">Bruce Banner / The Hulk</div>
+                    <p><a href="https://www.imdb.com/name/nm0750197/" target="_blank">IMDb</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Villains Section -->
+    <section id="villains" class="villains">
+        <div class="container">
+            <h2>The Threat</h2>
+            <div class="villain-grid">
+                <div class="villain-card">
+                    <h3>Jean Grey</h3>
+                    <p>
+                        A mind-hopping telepath with devastating powers. Jean can jump between bodies and control minds, 
+                        making her an invisible and nearly unstoppable threat to everyone in New York. Her telepathic abilities 
+                        force Spider-Man to team up with unlikely allies to have any chance of stopping her.
+                    </p>
+                </div>
+                <div class="villain-card">
+                    <h3>Spider Mutations</h3>
+                    <p>
+                        Peter Parker's own body is becoming his greatest enemy. As his spider powers evolve and destabilize, 
+                        he's forced to fight his own mutations while protecting the city. The transformation is consuming him 
+                        from within, threatening to make him something more—or less—than human.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Section -->
+    <section id="links" class="links">
+        <div class="container">
+            <h2>Official Links</h2>
+            <div class="links-grid">
+                <div class="link-item">
+                    <a href="https://www.marvel.com/movies/spider-man-brand-new-day" target="_blank">🎬 Marvel Official</a>
+                    <p>Official movie page and information</p>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.sonypictures.co.uk/movies/spider-man-brand-new-day" target="_blank">🎥 Sony Pictures</a>
+                    <p>Sony Pictures Entertainment</p>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.imdb.com/title/tt33082670/" target="_blank">📽️ IMDb</a>
+                    <p>IMDb Movie Database</p>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.rottentomatoes.com/" target="_blank">🍅 Rotten Tomatoes</a>
+                    <p>Movie reviews and ratings</p>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.fandango.com/" target="_blank">🎟️ Fandango</a>
+                    <p>Buy tickets online</p>
+                </div>
+                <div class="link-item">
+                    <a href="https://www.mcu.wiki/" target="_blank">🌐 MCU Database</a>
+                    <p>MCU continuity and lore</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <p>SPIDER-MAN: BRAND NEW DAY - 2026</p>
+        <p>MARVEL STUDIOS | SONY PICTURES ENTERTAINMENT</p>
+        <p><a href="https://www.marvel.com" target="_blank">MARVEL.COM</a> | <a href="https://www.sonypictures.com" target="_blank">SONYPICTURES.COM</a></p>
+    </footer>
+<script>
+    const spideyCursor = document.getElementById('spidey-cursor');
+
+    //move spider man with the mouse
+    document.addEventListener('mousemove', (event) => {
+        spideyCursor.style.left = `${event.clientX}px`;
+        spideyCursor.style.top = `${event.clientY}px`;
+    });
+    //shoot a mini web ring when clicking
+    document.addEventListener('click', (event) => {
+        const webRing = document.createElement('div');
+        webRing.className = 'web-blibk';
+        webRing.style.left = `${event.clientX}px`;
+        webRing.style.top = `${event.clientY}px`;
+        document.body.appendChild(webRing);
+        webRing.addEventListener('animationend', () => webRing.remove());
+
+        setTimeout(() => webRing.remove(), 350);
+    });
+    document.addEventListener("mouseup", () => {
+        spideyCursor.style.transform = 'translate(-50%, -50%) scale(1)';
+    });
+</script>
+</body>
+</html>
